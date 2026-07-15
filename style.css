@@ -1,0 +1,613 @@
+*{
+    box-sizing: border-box;
+    /*font-family: 'Courier New', Courier, monospace;*/
+    font-family: Helvetica, sans-serif;
+}
+.body{
+    background: linear-gradient(45deg, #e3cbff, #FCFBEA);
+    /*background: linear-gradient(135deg, #FFB292 0%, #FCFBEA 50%, #D8B5FF 100%);*/
+    /*background-color:#e0e0e0;*/
+    margin: 10px;
+    min-height: 100vh;
+}
+
+/* ===== ЧАСТИЦЫ НА ФОНЕ ===== */
+.particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatParticle 20s infinite linear;
+    opacity: 0;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+h1{
+    text-align: center;
+}
+.controls{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+.controls-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.controls-right {
+    display: flex;
+    justify-content: flex-end; 
+    flex-shrink: 0;            
+}
+.calendar {
+    background-color: white;
+    border-radius: 8px;
+    padding: 10px;
+    max-width: 220px;       
+    width: 100%;
+    margin: 0;          
+}
+
+.calendar_header {
+    font-weight: bold;       
+    display: flex;
+    justify-content: space-between;
+    letter-spacing: 1px;
+    padding: 0 0 4px 0;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.calendar_day-names {
+    border-bottom: 1.5px solid rgb(155, 129, 235);
+    display: flex;   
+    justify-content: space-between;        
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.calendar_day-name {
+    aspect-ratio: 1;
+    color: rgb(155, 129, 235);
+    text-align: center;
+    font-size: 13px;
+}
+
+.calendar_day-numbers {
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+    width: 100%;
+}
+
+.calendar_day-number {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.calendar_day-number:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.calendar_day-number-current {
+    background-color: rgb(173, 146, 255);
+    color: #FFF;
+    box-shadow: 0 0 0 0.4rem rgba(120, 35, 157, 0.2);
+}
+/*пустые ячейки*/
+.calendar_day-number-empty {
+    visibility: hidden;     
+}
+.calendar_grid {
+    display: flex;
+    flex-direction: column;
+}
+.calendar_day-numbers-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+.select_wrap {
+    width: 225px;
+    position: relative;
+    user-select: none;
+}
+.select_wrap .default_option {
+    background: #fff;
+    text-align: center;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin: 0px;
+    width: 100%;
+}
+.select_wrap .default_option:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+.select_wrap .default_option li {
+    padding: 0 20px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+#selectedText {
+    text-align: center;
+    width: 100%;
+    font-size: 14px;
+    padding-right: 40px;
+}
+.select_wrap .default_option:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 4px;
+    margin:auto 0;
+    right: 18px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid;
+    border-color: transparent transparent #555 #555;
+    transform: rotate(-45deg);
+    transition: all 0.3s ease;
+}
+.select_wrap .select_ul {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    animation: dropdownOpen 0.2s ease;
+}
+.select_wrap .select_ul li {
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+.select_wrap .select_ul li:first-child:hover {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+.select_wrap .select_ul li:last-child:hover {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+.select_wrap .select_ul li:hover {
+    background:  rgb(173, 146, 255);
+    color: #fff;
+}
+.select_wrap .select_ul li.active {
+    background: rgb(173, 146, 255); 
+    color: #fff;
+}
+/*активное состояние*/
+.select_wrap.active .select_ul {
+    display: block;
+}
+.select_wrap.active .default_option:before {
+    top: 22px;
+    transform: rotate(-225deg);
+}
+
+/* ===== АНИМАЦИЯ ===== */
+@keyframes dropdownOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes slideOut {
+    to {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+}
+
+.create-task{
+    width: 225px;
+    height: 44px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    background-color:rgb(173, 146, 255);
+    border: none;
+    border-radius: 8px;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(173, 146, 255, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(173, 146, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(173, 146, 255, 0); }
+}
+.create-task:hover {
+    background-color: rgb(140, 110, 220);  
+    transform: scale(1.01);                
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.create-task:active {
+    transform: scale(0.98);                
+}
+
+/*модальное окно*/
+dialog {
+    border: none;
+    border-radius: 16px;
+    padding: 0;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    max-width: 420px;
+    width: 90%;
+    animation: modalOpen 0.25s ease forwards;
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* ===== АНИМАЦИЯ ===== */
+@keyframes modalOpen {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/*заголовок*/
+dialog h2 {
+    margin: 0;
+    padding: 20px 24px 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+
+/*тело*/
+dialog .modal-body {
+    padding: 20px 24px 24px;
+}
+
+/*поля ввода*/
+dialog label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    display: block;
+    margin-bottom: 4px;
+}
+dialog input,
+dialog textarea {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+    background: #fafafa;
+}
+dialog input:focus,
+dialog textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: #fff;
+}
+dialog textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+/*выбор тега*/
+.tag-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.tag-option {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 2px solid #e0e0e0;
+    transition: all 0.2s ease;
+    background: #f5f5f5;
+    user-select: none;
+    font-family: inherit;
+}
+.tag-option:hover {
+    border-color: #667eea;
+    background: #e8eaff;
+}
+.tag-option.active {
+    border-color: #667eea;
+    background: #667eea;
+    color: #fff;
+}
+
+/*выбор цвета*/
+.color-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.color-option {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+.color-option:hover {
+    transform: scale(1.1);
+}
+.color-option.active {
+    border-color: #333;
+    transform: scale(1.1);
+}
+
+/*поле для своего тега*/
+#task-tag {
+    margin-top: 4px;
+}
+
+/*подпись*/
+.modal-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    display: block;
+    margin-bottom: 4px;
+    margin-top: 4px;
+}
+
+/*кнопки*/
+dialog .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+dialog .modal-actions button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+dialog #save-task {
+    background: #667eea;
+    color: #fff;
+}
+dialog #save-task:hover {
+    background: #5a6fd6;
+}
+dialog #cancel-task {
+    background: #f0f0f0;
+    color: #666;
+}
+dialog #cancel-task:hover {
+    background: #e5e5e5;
+}
+.row{
+    display: flex;
+    gap: 10px;
+    margin: 0 auto;
+    width: 100%;
+}
+.column{
+    background-color: white;
+    padding: 10px;
+    flex: 1;
+    min-width: 0;
+    border-radius: 10px;
+}
+.header{
+    margin: 5px;
+}
+.task-list{
+    min-width: 100px;
+}
+.task-card{
+    padding: 10px;
+    padding-left: 15px;
+    border-radius: 5px;
+    cursor: grab;
+    margin: 3px;
+}
+.task-card.sortable-drag {
+    opacity: 1 !important;
+    transform: scale(1.05) rotate(2deg) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+}
+.task-card.removing{
+    animation: slideOut 0.3s ease forwards;
+}
+.task-card:hover{
+    transform: scale(0.98);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    filter: brightness(0.99);
+}
+.task-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+.task-desc {
+    font-size: 13px;
+    opacity: 0.85;
+    margin: 4px 0;
+}
+.task-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.25);
+    color: inherit;
+}
+.delete-btn {
+    float: right;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: inherit;
+    opacity: 0.7;
+    transition: all 0.2s;
+}
+.delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    color: #f44336;
+}
+.empty-message {
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-size: 14px;
+}
+@media (max-width: 800px) {
+    dialog {
+        border-radius: 12px;
+        width: 95%;
+    }
+    dialog h2 {
+        font-size: 16px;
+        padding: 16px 18px 12px;
+    }
+    dialog .modal-body {
+        padding: 16px 18px 18px;
+    }
+    dialog input,
+    dialog textarea {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    dialog .modal-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+    dialog .modal-actions button {
+        padding: 12px;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+    .column {
+        min-width: unset;
+        width: 95%;
+    }
+    .create-task {
+        width: 100%;
+        height: 48px;
+    }
+    .select_wrap {
+        width: 100%;
+    }
+    .controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+    }
+    .controls-left {
+        flex-direction: column;
+        align-items: stretch;
+        width: 95%;
+        max-width: 95%;
+        gap: 5px;
+    }
+    .controls-right {
+        justify-content: center; 
+        width: 100%;
+    }
+    .select_wrap{
+        width: 100%;
+    }
+    dialog {
+        width: 95%;
+        padding: 15px;
+    }
+    .calendar{
+        margin: 0 auto;
+    }
+}

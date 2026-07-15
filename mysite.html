@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Канбан-доска</title>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+    <body id="body" class="body">
+        <h1>Ваша доска</h1>
+        <div class="controls">
+            <div class="controls-left">
+                <div class="select_wrap" id="tagSelect">
+                    <ul class="default_option">
+                        <li>
+                            <span id="selectedText">Все теги</span>
+                        </li>
+                    </ul>
+                    <ul class="select_ul" id="tagDropdown">
+                        <li data-value="все теги" class="active">Все теги</li>
+                        <li data-value="работа">Работа</li>
+                        <li data-value="учёба">Учёба</li>
+                        <li data-value="личное">Личное</li>
+                        <li data-value="без тега">Без тега</li>
+                    </ul>
+                </div>
+                <button id="create-task" class="create-task" type="button">Создать задачу</button>
+            </div>
+            <div class="controls-right">
+                <div class="calendar">
+                    <header class="calendar_header">
+                        <div class="calendar_month"></div>
+                        <div class="calendar_year"></div>
+                    </header>
+                    <div class="calendar_grid">
+                        <div class="calendar_day-names">
+                            <span class="calendar_day-name">Пн</span>
+                            <span class="calendar_day-name">Вт</span>
+                            <span class="calendar_day-name">Ср</span>
+                            <span class="calendar_day-name">Чт</span>
+                            <span class="calendar_day-name">Пт</span>
+                            <span class="calendar_day-name">Сб</span>
+                            <span class="calendar_day-name">Вс</span>
+                        </div>
+                        <div class="calendar_day-numbers" id="calendarDays"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <dialog class="modal-window" id="modal">
+            <h2 id="modalTitle">Создание новой задачи</h2>
+            <div class="modal-body">
+                <input type="hidden" id="edit-id" value="">
+                <input type="text" id="task-title" placeholder="Заголовок">
+                <textarea id="task-desc" placeholder="Описание"></textarea>
+                <span class="modal-label">Тег</span>
+                <div class="tag-selector" id="tagSelector">
+                    <span class="tag-option" data-tag="работа">Работа</span>
+                    <span class="tag-option" data-tag="учёба">Учёба</span>
+                    <span class="tag-option" data-tag="личное">Личное</span>
+                    <span class="tag-option" data-tag="без тега">Без тега</span>
+                </div>
+                <input type="text" id="task-tag" placeholder="Введите свой тег" style="display: none;">
+                <span class="modal-label">Цвет</span>
+                <div class="color-selector" id="colorSelector">
+                    <span class="color-option" style="background: #a8b5e6;" data-color="#a8b5e6"></span>
+                    <span class="color-option" style="background: #a8d5a2;" data-color="#a8d5a2"></span>
+                    <span class="color-option" style="background: #f7a1a1;" data-color="#f7a1a1"></span>
+                    <span class="color-option" style="background: #f7d794;" data-color="#f7d794"></span>
+                    <span class="color-option" style="background: #d4a5d4;" data-color="#d4a5d4"></span>
+                    <span class="color-option" style="background: #8ecae6;" data-color="#8ecae6"></span>
+                    <span class="color-option" style="background: #d4b8a8;" data-color="#d4b8a8"></span>
+                </div>
+                <div class="modal-actions">
+                    <button id="save-task">Создать</button>
+                    <button id="cancel-task">Отмена</button>
+                </div>
+            </div>
+        </dialog>
+
+        <div class="row">
+            <div class="column todo">
+                <div class="header">
+                    <h3>К выполнению <span class="count">0</span></h3>
+                    <p>Список задач к выполнению</p>
+                </div>
+                <div class="task-list" id="todo-list"></div>
+            </div>
+            <div class="column progress">
+                <div class="header">
+                    <h3>В работе <span class="count">0</span></h3>
+                    <p>Список задач в процессе</p>
+                </div>
+                <div class="task-list" id="progress-list"></div>
+            </div>
+            <div class="column done">
+                <div class="header">
+                    <h3>Выполненные <span class="count">0</span></h3>
+                    <p>Список выполненных задач</p>
+                </div>
+                <div class="task-list" id="done-list"></div>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+        <script src="logic.js"></script>
+    </body>
+</html>
